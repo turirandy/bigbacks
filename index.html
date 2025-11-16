@@ -10,56 +10,68 @@
     <nav>
         <ul>
             <li><a href="#intro"></a><p></p></li>
+            <li><a href="#wcalories">What are calories</a></li>
             <li><a href="#calories">Check your calories</a></li>
             <li><a href="#health"></a><p></p></li>
 
         </ul>
     </nav>
-    <section id="calories">
+    <section id="wcalories">
+        <h1>What are calories</h1>
+        <p>Calories are a unit of energy that describes the energy your body can get from food and drinks. They are derived from the macronutrients found in food, such as carbohydrates, proteins, and fats, as well as alcohol. In everyday use, the term "calorie" actually refers to a kilocalorie, which is the amount of energy needed to raise the temperature of one kilogram of water by one degree Celsius. </p>
+    </section>
+
+    <section id="calorieChecker">
+        <h2>Check Your Calories</h2>
+    </section>
+    <input type="text" id="foodInput" placeholder="Food name">
+    <input type="number" id="caloriesinput" placeholder="Calories">
+    <button onclick="addFood()" id="addbutton">Add</button>
+    
     <table>
-
+        <tr>
+            <th>Food</th>
+            <th>Calories</th>
+        </tr>
     </table>
-
-    <form action="">
-    </form>
-    <div class="container">
-        <div class="calculator">
-            <form>
-                <div class="display">
-                    <input type="text" name="display">
-                </div>
-                <div>
-                    <input type="button" value="1" onclick="display.value +='1'">
-                    <input type="button" value="4" onclick="display.value +='4'">
-                    <input type="button" value="7" onclick="display.value +='7'">
-                    <input type="button" value="subtract" onclick="display.value +='-'">
-                </div>  
-                <div> 
-                    <input type="button" value="2" onclick="display.value +='2'">
-                    <input type="button" value="5" onclick="display.value +='5'">
-                    <input type="button" value="8" onclick="display.value +='8'">
-                    <input type="button" value="add" onclick="display.value +='+'">
-                </div>
-                <div>
-                    <input type="button" value="3" onclick="display.value +='3'">
-                    <input type="button" value="6" onclick="display.value +='6'">
-                    <input type="button" value="9" onclick="display.value +='9'">
-                    <input type="button" value="divide" onclick="display.value +='/'">
-                </div>
-                <div> 
-                    <input type="button" value="0" onclick="display.value +='0'">
-                    <input type="button" value="." onclick="display.value +='.'">
-                    <input type="button" value="equals" onclick="display.value= eval(display.value)">
-                <div>
-                    <div >
-                    <input type="button" value="Delete all" onclick="display.value =''" class="ac">
-                    </div>
-                    <input type="button" value="D" onclick="display.value = display.value.toString().slice(0,-1)">
-                    <input type="button" value="multiply" onclick="display.value +='*'">
-                </div>
+    <ul id="itemList"></ul>
+    <script src="js.js"></script>
+    <section id="share">
+            <h2>Share Your Story!</h2>
+            <form id="storyForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <br/>
+                <textarea id="story" placeholder="YourStory" required></textarea><br/>
+                <input type="file" id="photo" accept="image/*" required/><br/>
+                <img id="photoPreview" src="" alt="Image preview.." style="display: none; max-width: 200p; margin-top: 10px;"><br/>
+                <button type="submit">Submit Story</button>
             </form>
-        </div>
-    </div>
+    
+    <section id="leaderboard">
+        <h2>Top Eco Heroes</h2>
+        <ul id="leaderboardList"></ul>
     </section>
 </body>
 </html>
+
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+    const itemInput = document.getElementById('foodInput');
+    const calInput = document.getElementById('caloriesinput');
+    const addItemBtn = document.getElementById('addbutton');
+    const itemList = document.getElementById('itemList');
+
+    addItemBtn.addEventListener('click', () => {
+        const newItemText = itemInput.value + " " + calInput.value
+
+        if (newItemText !== '') { // Only add if input is not empty
+            const newListItem = document.createElement('li');
+            newListItem.textContent = newItemText;
+            itemList.appendChild(newListItem);
+            itemInput.value = ''; // Clear the input field
+        }
+    });
+});
+</script>
